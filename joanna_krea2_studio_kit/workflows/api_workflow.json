@@ -1,0 +1,177 @@
+{
+  "55": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "krea2_turbo_fp8_scaled.safetensors",
+      "weight_dtype": "default"
+    },
+    "_meta": {
+      "title": "Krea 2 Turbo 主模型"
+    }
+  },
+  "56": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+      "type": "krea2",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "Qwen3-VL 4B 文本/视觉编码器"
+    }
+  },
+  "57": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    }
+  },
+  "71": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "55",
+        0
+      ],
+      "lora_name": "Krea2\\krea2_general_edit_v2_r128.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "72": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "joanna_example_cardigan.jpg"
+    }
+  },
+  "73": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "72",
+        0
+      ],
+      "vae": [
+        "57",
+        0
+      ]
+    }
+  },
+  "82": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1368,
+      "batch_size": 1
+    }
+  },
+  "79": {
+    "class_type": "Krea2EditModelPatch",
+    "inputs": {
+      "model": [
+        "71",
+        0
+      ],
+      "source_latent": [
+        "73",
+        0
+      ],
+      "ref_boost": 4.0,
+      "ref_boost_a": 1.0,
+      "fit_mode": "fit",
+      "vae": [
+        "57",
+        0
+      ],
+      "source_image": [
+        "72",
+        0
+      ],
+      "target_latent": [
+        "82",
+        0
+      ],
+      "ref_position": "aligned (trained)",
+      "ref_position_a": "aligned (trained)"
+    }
+  },
+  "84": {
+    "class_type": "Krea2EditGroundedEncode",
+    "inputs": {
+      "clip": [
+        "56",
+        0
+      ],
+      "prompt": "Create a premium e-commerce ghost-mannequin product photograph of the exact same ivory-cream knit cardigan from the source image. Show ONLY the single cardigan, upright and perfectly centered, as if worn by an invisible mannequin with natural soft volume. Keep every design detail of this garment faithfully: the wide ribbed shawl collar standing naturally with the back neckline visible, the ribbed front placket with four brown marbled oval buttons, both front patch pockets with ribbed curved top edges, long relaxed sleeves, ribbed cuffs and ribbed hem, and the soft fuzzy brushed knit surface. Preserve its exact silhouette, proportions, color and texture. Completely remove the wooden hanger, metal hook, hanging string, paper tags, other clothing, rack, clips, people, hands and shop background - none of them should remain. Place the cardigan alone against a seamless warm ivory-beige studio backdrop with a subtle creamy gradient. Soft diffused golden-hour studio lighting from the upper left, gentle natural shadows in the folds, luminous creamy off-white fabric with corrected warm color cast. High-end quiet-luxury fashion catalog photography, photorealistic, tack sharp knit texture and buttons, 85mm lens, clean composition with even breathing room around the entire garment, no text, no watermark, no props.",
+      "grounding_px": 768,
+      "image": [
+        "72",
+        0
+      ]
+    }
+  },
+  "85": {
+    "class_type": "Krea2EditGroundedEncode",
+    "inputs": {
+      "clip": [
+        "56",
+        0
+      ],
+      "prompt": "",
+      "grounding_px": 768,
+      "image": [
+        "72",
+        0
+      ]
+    }
+  },
+  "53": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "79",
+        0
+      ],
+      "positive": [
+        "84",
+        0
+      ],
+      "negative": [
+        "85",
+        0
+      ],
+      "latent_image": [
+        "82",
+        0
+      ],
+      "seed": 20261222,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "54": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "53",
+        0
+      ],
+      "vae": [
+        "57",
+        0
+      ]
+    }
+  },
+  "29": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "54",
+        0
+      ],
+      "filename_prefix": "JOANNA_studio/clothing_studio"
+    }
+  }
+}

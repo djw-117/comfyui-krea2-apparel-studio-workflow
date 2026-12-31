@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-21T20:12:50+08:00",
+  "preset": "knit_cardigan_ivory",
+  "jobs": {
+    "示例_奶白青果领针织开衫.jpg": {
+      "source": "示例_奶白青果领针织开衫.jpg",
+      "status": "success",
+      "preset": "knit_cardigan_ivory",
+      "seed": 20261222,
+      "started_at": "2026-12-21T20:08:45+08:00",
+      "prompt_id": "d666d2af-db64-4275-bded-d4c4ee207b3a",
+      "attempt": 1,
+      "source_size": [
+        960,
+        1280
+      ],
+      "finished_at": "2026-12-21T20:12:50+08:00",
+      "duration_sec": 244.7,
+      "outputs": [
+        "示例_奶白青果领针织开衫_棚拍.jpg"
+      ],
+      "output_size": [
+        1200,
+        1600
+      ],
+      "workflow_sha256": "4dca5ee6bf03457726e7031b93ce57b2ab2cda3249aaa7718b7bd82ec1df5db3"
+    }
+  },
+  "server": "http://127.0.0.1:8188"
+}

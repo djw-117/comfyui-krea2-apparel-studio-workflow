@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "default_preset": "knit_cardigan_ivory",
+  "presets": {
+    "knit_cardigan_ivory": {
+      "label": "奶白针织开衫 · 奶油暖调棚拍",
+      "scope": "浅色针织开衫的挂拍/平铺原图；对应本次「图一到图二」效果。",
+      "prompt": "Create a premium e-commerce ghost-mannequin product photograph of the exact same ivory-cream knit cardigan from the source image. Show ONLY the single cardigan, upright and perfectly centered, as if worn by an invisible mannequin with natural soft volume. Keep every design detail of this garment faithfully: the wide ribbed shawl collar standing naturally with the back neckline visible, the ribbed front placket with four brown marbled oval buttons, both front patch pockets with ribbed curved top edges, long relaxed sleeves, ribbed cuffs and ribbed hem, and the soft fuzzy brushed knit surface. Preserve its exact silhouette, proportions, color and texture. Completely remove the wooden hanger, metal hook, hanging string, paper tags, other clothing, rack, clips, people, hands and shop background - none of them should remain. Place the cardigan alone against a seamless warm ivory-beige studio backdrop with a subtle creamy gradient. Soft diffused golden-hour studio lighting from the upper left, gentle natural shadows in the folds, luminous creamy off-white fabric with corrected warm color cast. High-end quiet-luxury fashion catalog photography, photorealistic, tack sharp knit texture and buttons, 85mm lens, clean composition with even breathing room around the entire garment, no text, no watermark, no props.",
+      "width": 1024,
+      "height": 1368,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "seed": 20261222,
+      "ref_boost": 4.0,
+      "ref_boost_a": 1.0,
+      "grounding_px": 768,
+      "fit_mode": "fit",
+      "ref_position": "aligned (trained)",
+      "ref_position_a": "aligned (trained)",
+      "lora": "Krea2\\krea2_general_edit_v2_r128.safetensors",
+      "input_max_side": 1280,
+      "output_size": [
+        1200,
+        1600
+      ],
+      "jpg_quality": 95
+    },
+    "garment_warm_general": {
+      "label": "通用单件服装 · 奶油暖调棚拍",
+      "scope": "单件上衣、开衫、外套、裙装、裤装的挂拍/平铺原图；默认不锁定颜色，适合混色批量。可用 --item 补充服装描述。",
+      "item": "garment",
+      "prompt": "Create a premium e-commerce ghost-mannequin studio product photograph of the exact same {item} from the source image. Show ONLY this single garment, upright and perfectly centered, as if worn by an invisible ghost mannequin with natural soft volume. Preserve every design detail faithfully: the original color and hue, surface texture, pattern, neckline, closures, number and placement of buttons, pockets, seams, sleeve length, cuffs, hem, silhouette and proportions. Do not invent, add, remove or simplify any design element. Completely remove hangers, hooks, strings, paper tags, clips, other clothing, rack, people, hands and shop background - none of them should remain. Place the garment alone against a seamless warm ivory-beige studio backdrop with a subtle creamy gradient. Soft diffused studio lighting from the upper left, gentle natural shadows in the folds, neutral color balance that corrects only the store's unwanted color cast, and true-to-life fabric color and texture. High-end quiet-luxury fashion catalog photography, photorealistic, crisp garment details, 85mm lens, clean composition with even breathing room around the entire garment, no text, no watermark, no props.",
+      "width": 1024,
+      "height": 1368,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "seed": 20261222,
+      "ref_boost": 4.0,
+      "ref_boost_a": 1.0,
+      "grounding_px": 768,
+      "fit_mode": "fit",
+      "ref_position": "aligned (trained)",
+      "ref_position_a": "aligned (trained)",
+      "lora": "Krea2\\krea2_general_edit_v2_r128.safetensors",
+      "input_max_side": 1280,
+      "output_size": [
+        1200,
+        1600
+      ],
+      "jpg_quality": 95
+    }
+  }
+}
